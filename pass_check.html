@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Helper</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://i.gifer.com/RXi9.gif') no-repeat center center fixed;
+      background-size: 100% 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .strength {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .suggestions {
+      font-size: 0.9rem;
+      color: #666;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔐 Let's Check Your Password</h2>
+    <input type="password" id="password" placeholder="Type your password...">
+    <div class="strength" id="strength">Strength: </div>
+    <div class="suggestions" id="suggestions"></div>
+  </div>
+
+  <script>
+    const passwordInput = document.getElementById('password');
+    const strengthOutput = document.getElementById('strength');
+    const suggestionsOutput = document.getElementById('suggestions');
+
+    passwordInput.addEventListener('input', () => {
+      const password = passwordInput.value;
+      const suggestions = [];
+      let score = 0;
+
+      if (password.length >= 12) {
+        score += 2;
+      } else if (password.length >= 8) {
+        score += 1;
+      } else {
+        suggestions.push("Make it at least 8 characters long");
+      }
+
+      if (/[A-Z]/.test(password)) score++;
+      else suggestions.push("Add some capital letters");
+
+      if (/[a-z]/.test(password)) score++;
+      else suggestions.push("Include lowercase letters");
+
+      if (/\d/.test(password)) score++;
+      else suggestions.push("Add some numbers too");
+
+      if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) score++;
+      else suggestions.push("Use special symbols like ! or &");
+
+      let message = "";
+      if (score >= 6) message = "💪 Super Strong! You're good to go.";
+      else if (score >= 4) message = "✅ Pretty solid, but you can make it even better.";
+      else if (score >= 2) message = "⚠️ Needs improvement. Let's work on it.";
+      else message = "❌ This one's too weak. Let's build it up.";
+
+      strengthOutput.textContent = `Strength: ${message}`;
+      suggestionsOutput.innerHTML = suggestions.length ?
+        "Some tips for you:<br>" + suggestions.map(s => "• " + s).join("<br>") : "";
+    });
+  </script>
+</body>
+</html>
